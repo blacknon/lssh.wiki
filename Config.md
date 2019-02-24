@@ -146,12 +146,48 @@ addr = "example.com"
 port = "54321"
 ```
 
+### Exec command ssh {pre,post} connect
+
+Commands specified before and after ssh connection can be executed locally.
+
+```
+[server.LocalCommand_ServerName]
+addr = "192.168.100.103"
+key  = "/path/to/private_key"
+note = "Before/After run local command"
+pre_cmd = "(option) exec command before ssh connect."
+post_cmd = "(option) exec command after ssh disconnected."
+```
+
 ### Use local bashrc file (v0.5.1-)
 
+If bash is used as the login shell of the ssh connection user, you can connect using the local bashrc file.
 
-
+```
+[server.UseLocalBashrc_ServerName]
+addr = "192.168.100.104"
+key  = "/path/to/private_key"
+note = "Use local bashrc files."
+pre_cmd = "(option) exec command before ssh connect."
+local_rc = 'yes'
+local_rc_file = [
+     "~/dotfiles/.bashrc"
+    ,"~/dotfiles/bash_prompt"
+    ,"~/dotfiles/sh_alias"
+    ,"~/dotfiles/sh_export"
+    ,"~/dotfiles/sh_function"
+]
+```
 
 ### Use Ssh Agent (v0.5.2-)
+
+
+
+
+### Set port forwarding (v0.5.2-)
+
+
+
 
 
 
