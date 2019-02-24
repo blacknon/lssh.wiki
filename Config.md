@@ -56,12 +56,6 @@ keypass = "password"
 note = "this is a test. key auth"
 ```
 
-
-
-
-
-
-
 ### Include server config file
 
 Include config file settings and path. (only common,server config)
@@ -92,9 +86,18 @@ note = "this is a test. password auth"
 
 ### Logging terminal log
 
+You can record the terminal log. The following variables can be specified in the log file path directory. Log file name is in the format "YYYYmmdd_HHMMss_ServerName.log".
 
+* <Date> ... YYYYMMDD
+* <Hostname> ... ServerName
 
-
+#### .lssh.conf
+```
+[log]
+enable = true       # bool logging
+timestamp = true    # add timestamp line head
+dirpath = "/path/to/<Date>_<Hostname>/logdir"  
+```
 
 ### [ssh,http,socks5] Proxy server settings
 
