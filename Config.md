@@ -7,21 +7,19 @@ The default PATH of the configuration file is ~ /.lssh.conf. This is a sample at
 ```
 [server.ServerName1]
 addr = "192.168.0.101"                 # server address
-port = "22"                            # port number
+port = "22"                            # port number(Default:22)
 user = "user"                          # connect user
 user = "password"                      # connect password
 note = "this is a test. password auth" # note text
 
 [server.ServerName2]
 addr = "192.168.0.102"                 # server address
-port = "22"                            # port number
 user = "user"                          # connect user
 key = "/path/to/key"                   # connect private key path
 note = "this is a test. key auth"      # note text
 
 [server.ServerName3]
 addr = "192.168.0.103"                 # server address
-port = "22"                            # port number
 user = "user"                          # connect user
 key = "/path/to/key"                   # connect private key path
 keypass = "password"                   # private key passphrase
@@ -169,7 +167,10 @@ addr = "192.168.100.104"
 key  = "/path/to/private_key"
 note = "Use local bashrc files."
 pre_cmd = "(option) exec command before ssh connect."
+
+# bool use localrc
 local_rc = 'yes'
+# bashrc files (array)
 local_rc_file = [
      "~/dotfiles/.bashrc"
     ,"~/dotfiles/bash_prompt"
@@ -181,8 +182,23 @@ local_rc_file = [
 
 ### Use Ssh Agent (v0.5.2-)
 
+You can use ssh-agent.
 
+```
+[server.UseSshAgent]
+addr = "192.168.0.111"
+port = "22"
+user = "user"
+user = "password"
+note = "use ssh agent"
 
+# bool ssh-agent
+ssh_agent = true
+ssh_agent_key = [
+     "~/.ssh/id_rsa"
+    ,"~/.ssh/encrypt_key::passphase"
+]
+```
 
 ### Set port forwarding (v0.5.2-)
 
