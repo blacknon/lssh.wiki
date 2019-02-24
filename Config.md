@@ -202,10 +202,18 @@ ssh_agent_key = [
 
 ### Set port forwarding (v0.5.2-)
 
+You can configure port-forwarding. It will be overwritten if specified by the command option.
 
-
-
-
+```
+[server.UsePosrForwarding]
+addr = "192.168.0.112"
+port = "22"
+user = "user"
+user = "password"
+note = "use port forwarding"
+port_forward_local = "localhost:8080"
+port_forward_remote = "localhost:80"
+```
 
 ### (Sample) Change terminal profile(or terminal background,front color)
 
