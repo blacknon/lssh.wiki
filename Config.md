@@ -166,7 +166,6 @@ If bash is used as the login shell of the ssh connection user, you can connect u
 addr = "192.168.100.104"
 key  = "/path/to/private_key"
 note = "Use local bashrc files."
-pre_cmd = "(option) exec command before ssh connect."
 
 # bool use localrc
 local_rc = 'yes'
@@ -217,8 +216,24 @@ port_forward_remote = "localhost:80"
 
 ### (Sample) Change terminal profile(or terminal background,front color)
 
+In a typical terminal emulator, you can change the terminal background color and text color using the OSC escape sequence. iTerm 2 can also specify a profile.
 
+```
+[server.ChangeTerminalColor1]
+addr = "192.168.0.101"
+port = "22"
+user = "user"
+user = "password"
+note = "Change terminal color (Gnome Terminal, Terminator etc...)"
+pre_cmd = 'echo -ne "\e]10;#ffffff\a\e]11;#003000\a"#background: green, character: white'
+post_cmd = 'echo -ne "\e]10;#ffffff\a\e]11;#000000\a"#background: black, character: white'
 
-
-
-
+[server.ChangeTerminalColor2]
+addr = "192.168.0.101"
+port = "22"
+user = "user"
+user = "password"
+note = "Change terminal color (iTerm2)"
+pre_cmd = 'printf "\033]50;SetProfile=SshProfile\a"' # ssh theme
+post_cmd = 'printf "\033]50;SetProfile=Default\a"'   # local theme
+```
