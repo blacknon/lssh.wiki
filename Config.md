@@ -88,8 +88,8 @@ note = "this is a test. password auth"
 
 You can record the terminal log. The following variables can be specified in the log file path directory. Log file name is in the format "YYYYmmdd_HHMMss_ServerName.log".
 
-* <Date> ... YYYYMMDD
-* <Hostname> ... ServerName
+* \<Date\> ... YYYYMMDD
+* \<Hostname\> ... ServerName
 
 #### .lssh.conf
 ```
@@ -101,7 +101,21 @@ dirpath = "/path/to/<Date>_<Hostname>/logdir"
 
 ### [ssh,http,socks5] Proxy server settings
 
+
+
+
 ### User local bashrc file
 
+
+
+
+
+
+
 ### (Sample) Change terminal profile(or terminal background,front color)
+
+
+
+
+
 
