@@ -101,14 +101,57 @@ dirpath = "/path/to/<Date>_<Hostname>/logdir"
 
 ### [ssh,http,socks5] Proxy server settings
 
+You can connect via http, socks 5, ssh proxy. Supported multiple proxy. (html, socks5 only 1st proxy).
+
+#### .lssh.conf
+
+```
+[server.sshProxyServer]
+addr = "192.168.100.200"
+key  = "/path/to/private_key"
+note = "proxy server"
+
+[server.overProxyServer]         # via "sshProxyServer"
+addr = "192.168.10.10"
+key  = "/path/to/private_key"
+note = "connect use ssh proxy"
+proxy = "sshProxyServer"
+
+[server.overProxyServer2]        # via "sshProxyServer" > "overProxyServer"
+addr = "192.168.10.100"
+key  = "/path/to/private_key"
+note = "connect use ssh proxy(multiple)"
+proxy = "overProxyServer"
+
+[server.overHttpProxy]           # via "HttpProxy"
+addr = "over-http-proxy.com"
+key  = "/path/to/private_key"
+note = "connect use http proxy"
+proxy = "HttpProxy"
+proxy_type = "http"
+
+[server.overSocks5Proxy]         # via Socks5Proxy
+addr = "192.168.10.101"
+key  = "/path/to/private_key"
+note = "connect use socks5 proxy"
+proxy = "Socks5Proxy"
+proxy_type = "socks5"
+
+[proxy.HttpProxy]
+addr = "example.com"
+port = "8080"
+
+[proxy.Socks5Proxy]
+addr = "example.com"
+port = "54321"
+```
+
+### Use local bashrc file (v0.5.1-)
 
 
 
-### User local bashrc file
 
-
-
-
+### Use Ssh Agent (v0.5.2-)
 
 
 
