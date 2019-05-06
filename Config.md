@@ -9,7 +9,7 @@ The default PATH of the configuration file is ~ /.lssh.conf. This is a sample at
 addr = "192.168.0.101"                 # server address
 port = "22"                            # port number(Default:22)
 user = "user"                          # connect user
-user = "password"                      # connect password
+pass = "password"                      # connect password
 note = "this is a test. password auth" # note text
 
 [server.ServerName2]
@@ -188,7 +188,7 @@ You can use ssh-agent.
 addr = "192.168.0.111"
 port = "22"
 user = "user"
-user = "password"
+pass = "password"
 note = "use ssh agent"
 
 # bool ssh-agent
@@ -208,11 +208,26 @@ You can configure port-forwarding. It will be overwritten if specified by the co
 addr = "192.168.0.112"
 port = "22"
 user = "user"
-user = "password"
+pass = "password"
 note = "use port forwarding"
 port_forward_local = "localhost:8080"
 port_forward_remote = "localhost:80"
 ```
+
+### Use PKCS11 Auth (v0.5.3-)
+
+You can use PKCS11 authentication by specifying PATH of libraries such as OpenSC.
+
+```
+[server.UsePosrForwarding]
+addr = "192.168.0.101"
+port = "22"
+user = "user"
+pkcs11provider = "/usr/local/lib/opensc-pkcs11.so"
+pkcs11pin = "123456" # option
+note = "use port forwarding"
+```
+
 
 ### (Sample) Change terminal profile(or terminal background,front color)
 
@@ -223,7 +238,7 @@ In a typical terminal emulator, you can change the terminal background color and
 addr = "192.168.0.101"
 port = "22"
 user = "user"
-user = "password"
+pass = "password"
 note = "Change terminal color (Gnome Terminal, Terminator etc...)"
 pre_cmd = 'echo -ne "\e]10;#ffffff\a\e]11;#003000\a"#background: green, character: white'
 post_cmd = 'echo -ne "\e]10;#ffffff\a\e]11;#000000\a"#background: black, character: white'
@@ -232,7 +247,7 @@ post_cmd = 'echo -ne "\e]10;#ffffff\a\e]11;#000000\a"#background: black, charact
 addr = "192.168.0.101"
 port = "22"
 user = "user"
-user = "password"
+pass = "password"
 note = "Change terminal color (iTerm2)"
 pre_cmd = 'printf "\033]50;SetProfile=SshProfile\a"' # ssh theme
 post_cmd = 'printf "\033]50;SetProfile=Default\a"'   # local theme
