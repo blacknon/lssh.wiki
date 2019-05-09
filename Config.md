@@ -225,6 +225,7 @@ port = "22"
 user = "user"
 pkcs11provider = "/usr/local/lib/opensc-pkcs11.so"
 pkcs11pin = "123456" # option
+pkcs11 = true # pkcs11 use flag
 note = "use port forwarding"
 ```
 
