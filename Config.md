@@ -199,6 +199,37 @@ ssh_agent_key = [
 ]
 ```
 
+### Use PKCS11 Auth (v0.5.3-)
+
+You can use PKCS11 authentication by specifying PATH of libraries such as OpenSC.
+
+```
+[server.UsePKCS11Auth]
+addr = "192.168.0.101"
+port = "22"
+user = "user"
+pkcs11provider = "/usr/local/lib/opensc-pkcs11.so"
+pkcs11pin = "123456" # option
+pkcs11 = true # pkcs11 use flag
+note = "use pkcs11 auth"
+```
+
+### Use Cert Auth (v0.5.4-)
+
+You can use Cert authentication.
+
+```
+[server.UseCertAuth]
+addr = "192.168.0.101"
+port = "22"
+user = "user"
+cert = "/path/to/cert"
+certkey = "/path/to/cert-key"
+# certkeypass = "certkey-password" 
+note = "use cert auth"
+```
+
+
 ### Set port forwarding (v0.5.2-)
 
 You can configure port-forwarding. It will be overwritten if specified by the command option.
@@ -213,22 +244,6 @@ note = "use port forwarding"
 port_forward_local = "localhost:8080"
 port_forward_remote = "localhost:80"
 ```
-
-### Use PKCS11 Auth (v0.5.3-)
-
-You can use PKCS11 authentication by specifying PATH of libraries such as OpenSC.
-
-```
-[server.UsePosrForwarding]
-addr = "192.168.0.101"
-port = "22"
-user = "user"
-pkcs11provider = "/usr/local/lib/opensc-pkcs11.so"
-pkcs11pin = "123456" # option
-pkcs11 = true # pkcs11 use flag
-note = "use port forwarding"
-```
-
 
 ### (Sample) Change terminal profile(or terminal background,front color)
 
